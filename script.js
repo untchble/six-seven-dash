@@ -1458,7 +1458,9 @@ let stopRoomListener = null;
 async function createOnlineRoom() {
     console.time("CREATE ROOM TIME");
 
-    const user = await waitForAuth();
+    console.time("AUTH TIME");
+const user = await waitForAuth();
+console.timeEnd("AUTH TIME");
     console.log("HOST UID:", user.uid);
 
     if (!user) {
@@ -1485,9 +1487,11 @@ async function createOnlineRoom() {
         );
 
         // Запускаем регистрацию отключения параллельно с созданием
-        const results = await Promise.allSettled([
+       console.time("TRANSACTION + DISCONNECT TIME");
 
-            runTransaction(roomRef, function(currentData) {
+const results = await Promise.allSettled([
+
+    runTransaction(roomRef, function(currentData) {
 
                 if (currentData === null) {
                     return {
@@ -1507,8 +1511,9 @@ async function createOnlineRoom() {
 
             onDisconnect(hostConnectionRef).set(false)
 
-        ]);
+]);
 
+console.timeEnd("TRANSACTION + DISCONNECT TIME");
         const transactionResult = results[0];
         const disconnectResult = results[1];
 
@@ -1554,12 +1559,12 @@ onlineRoomDirectoryRef = ref(
     database,
     "roomDirectory/" + roomCode
 );
-
+console.time("DIRECTORY WRITE TIME");
 await set(onlineRoomDirectoryRef, {
     status: "waiting",
     createdAt: Date.now()
 });
-
+console.timeEnd("DIRECTORY WRITE TIME");
             document.getElementById("room-code").textContent = roomCode;
 
             console.log("ROOM CREATED:", roomCode);

@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIX SEVEN DASH</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game">
+        <!-- SHARED MENU BACKGROUND -->
+<div class="menu-background-numbers" id="shared-menu-background">
+    <span class="bg-number-six">6</span>
+    <span class="bg-number-seven">7</span>
+</div>
+<!-- MUSIC INTRO -->
+<div id="music-intro" class="hidden">
+    <div class="intro-text" id="intro-text">3...</div>
+</div>
+    <!-- BACKGROUND DECORATIONS -->
+    <div class="background-decorations">
+                <!-- SPIKES -->
+        <div class="spike spike-one"></div>
+        <div class="spike spike-two"></div>
+        <div class="spike spike-three"></div>
+        <div class="spike spike-four"></div>
+
+        <!-- PLATFORMS -->
+        <div class="platform platform-one"></div>
+        <div class="platform platform-two"></div>
+        <div class="platform platform-three"></div>
+
+        <!-- PORTALS -->
+        <div class="portal portal-pink"></div>
+        <div class="portal portal-cyan"></div>
+
+        <!-- ROCKET -->
+        <div class="rocket">
+            <div class="rocket-flame"></div>
+            <div class="rocket-body"></div>
+            <div class="rocket-window"></div>
+            <div class="rocket-wing"></div>
+        </div>
+
+        <!-- FLOATING CUBES -->
+        <div class="floating-cube cube-one"></div>
+        <div class="floating-cube cube-two"></div>
+
+        <div class="gear gear-one"></div>
+        <div class="gear gear-two"></div>
+        <div class="gear gear-three"></div>
+
+        <div class="floating-shape diamond-one"></div>
+        <div class="floating-shape diamond-two"></div>
+        <div class="floating-shape triangle-one"></div>
+        <div class="floating-shape square-one"></div>
+
+        <div class="particle particle-one"></div>
+        <div class="particle particle-two"></div>
+        <div class="particle particle-three"></div>
+        <div class="particle particle-four"></div>
+        <div class="particle particle-five"></div>
+
+    </div>
+
+
+        <!-- MAIN MENU -->
+         <!-- FLOATING BACKGROUND NUMBERS -->
+
+        <main id="main-menu">
+            <h1 class="game-title">
+                <span class="cyan">SIX</span>
+                <span class="pink">SEVEN</span>
+                <span class="purple">DASH</span>
+            </h1>
+
+            <div class="hero-numbers">
+    <span class="number-six">6</span>
+    <span class="number-seven">7</span>
+</div>
+
+            <p class="tagline">THE NUMBER BATTLE</p>
+
+            <nav class="menu-buttons">
+                <button id="play-button">    ▶ PLAY GAME</button>
+                <button id="stats-button">   ▦ STATISTICS</button>
+               <button id="settings-button">
+    <span class="settings-content">⚙ SETTINGS</span>
+</button>
+
+        </main>
+<!-- SETTINGS SCREEN -->
+<main id="settings-screen" class="screen hidden">
+
+    <h1 class="game-title screen-title">
+    <span>GAME</span>
+    <span>SETTINGS</span>
+</h1>
+
+    <div class="settings-panel">
+
+        <div class="setting-item">
+            <h2>MUSIC VOLUME</h2>
+            <input type="range" id="music-volume"
+                   min="0" max="100" value="25">
+            <span id="music-volume-value">25%</span>
+        </div>
+
+        <div class="setting-item">
+            <h2>SOUND EFFECTS</h2>
+            <input type="range" id="sound-volume"
+                   min="0" max="100" value="40">
+            <span id="sound-volume-value">40%</span>
+        </div>
+
+    </div>
+
+    <button id="settings-back-button" class="back-button">← BACK</button>
+
+</main>
+       <!-- MODE SELECTION -->
+<main id="mode-menu" class="hidden">
+
+    <h1 class="game-title">
+        <span class="cyan">SELECT</span>
+        <span class="pink">MODE</span>
+    </h1>
+
+            <p class="tagline">CHOOSE YOUR BATTLE</p>
+
+            <nav class="menu-buttons">
+                <button id="local-button">⚔ LOCAL — 2 PLAYERS</button>
+                <button id="bot-button">🤖 PLAYER VS BOT</button>
+                <button id="online-button">🌐 ONLINE </button>
+                <button id="back-button" class="back-button">← BACK</button>
+            </nav>
+
+               </main>
+
+        <!-- ONLINE MENU -->
+        <main id="online-menu" class="screen hidden">
+
+            <h1 class="game-title online-title">
+    <span class="cyan">ONLINE</span>
+</h1>
+
+            <div class="online-buttons">
+
+                <button id="create-room-button">
+                    ✚ CREATE ROOM
+                </button>
+
+                <button id="join-room-button">
+                    🌐 JOIN ROOM
+                </button>
+
+            </div>
+
+            <button id="online-back-button" class="back-button">
+                ← BACK
+            </button>
+
+        </main>
+
+<!-- CREATE ROOM SCREEN -->
+<main id="create-room-screen" class="screen hidden">
+
+    <h1 class="game-title online-title">
+        <span class="cyan">YOUR ROOM</span>
+    </h1>
+
+    <p class="tagline">SHARE CODE WITH YOUR FRIEND</p>
+
+    <div class="room-code-box">
+
+        <div id="room-code">------</div>
+
+        <button id="copy-code-button">
+            COPY CODE
+        </button>
+
+    </div>
+
+    <p id="room-status">WAITING FOR PLAYER...</p>
+
+    <button id="cancel-room-button" class="back-button">
+    ← BACK
+</button>
+
+</main>
+
+<!-- JOIN ROOM SCREEN -->
+<main id="join-room-screen" class="screen hidden">
+
+    <h1 class="game-title online-title">
+        <span class="cyan">JOIN ROOM</span>
+    </h1>
+
+    <p class="tagline">ENTER YOUR FRIEND'S ROOM CODE</p>
+
+    <div class="join-room-box">
+
+        <input
+            type="text"
+            id="join-room-code"
+            placeholder="000000"
+            maxlength="6"
+            inputmode="numeric"
+            autocomplete="off"
+        >
+
+        <button id="join-room-confirm-button">
+    JOIN
+</button>
+
+    </div>
+
+    <p id="join-room-status"></p>
+
+    <button id="join-room-back-button" class="back-button">
+        ← BACK
+    </button>
+
+</main>
+
+        <!-- BOT DIFFICULTY SCREEN -->
+        <main id="bot-menu" class="screen hidden">
+
+    <h1 class="game-title">
+        <span class="cyan">AI</span>
+        <span class="pink">PLAYER</span>
+    </h1>
+
+    <p class="tagline">CHOOSE DIFFICULTY</p>
+
+    <nav class="menu-buttons">
+
+       <button id="easy-button">⚡ EASY</button>
+
+<button id="medium-button">🛡️ MEDIUM</button>
+
+<button id="hard-button">💀 HARD</button>
+           <button id="bot-back-button" class="back-button">
+    ← BACK
+</button>
+    </nav>
+
+</main>
+<!-- STATISTICS SCREEN -->
+<main id="stats-screen" class="hidden">
+
+    <h1 class="game-title">
+        <span class="cyan">GAME</span>
+        <span class="pink">STATISTICS</span>
+    </h1>
+
+    <p class="tagline">YOUR BATTLE RESULTS</p>
+
+    <div class="stats-container">
+
+        <div class="stats-player stats-seven">
+    <h2>PLAYER 7</h2>
+    <div class="stats-number" id="stats-seven-wins">0</div>
+    <p>WINS</p>
+    <div class="win-rate" id="stats-seven-rate">0% WIN RATE</div>
+</div>
+
+        <div class="stats-player stats-six">
+    <h2>PLAYER 6</h2>
+    <div class="stats-number" id="stats-six-wins">0</div>
+    <p>WINS</p>
+    <div class="win-rate" id="stats-six-rate">0% WIN RATE</div>
+</div>
+
+        <div class="stats-draws">
+    <h2>DRAWS</h2>
+    <div class="stats-number" id="stats-draws">0</div>
+    <div class="win-rate" id="stats-draw-rate">0% DRAW RATE</div>
+</div>
+
+    </div>
+
+    <div class="stats-total">
+        TOTAL GAMES: <span id="stats-total-games">0</span>
+    </div>
+
+    <nav class="menu-buttons">
+    <button id="reset-stats-button" class="back-button">
+    ↻ RESET STATISTICS
+</button>
+<button id="stats-back-button" class="back-button">← BACK</button>
+</nav>
+<!-- RESET CONFIRMATION WINDOW -->
+<div id="reset-confirm" class="confirm-overlay hidden">
+    <div class="confirm-box">
+        <h2>ARE YOU SURE?</h2>
+        <p>RESET ALL STATISTICS?</p>
+
+        <div class="confirm-buttons">
+            <button id="confirm-reset">YES</button>
+            <button id="cancel-reset">NO</button>
+        </div>
+    </div>
+</div>
+</main>
+        <!-- GAME SCREEN -->
+        <main id="game-screen" class="hidden">
+
+            <!-- PLAYER SCORES -->
+            <header class="scoreboard">
+
+                <div class="player-score player-seven">
+                    <h2>PLAYER 7</h2>
+                    <span id="score-seven">0</span>
+                </div>
+
+                <div class="player-score player-six">
+                    <h2 id="player-six-label">PLAYER 6</h2>
+                    <span id="score-six">0</span>
+                </div>
+
+            </header>
+
+          
+<!-- FIRST TURN SELECTOR -->
+<div class="first-selector" id="first-selector">
+
+    <h3>FIRST</h3>
+
+    <div class="first-switch">
+
+        <button class="first-option active" data-first="7">
+            7
+        </button>
+
+        <button class="first-option" data-first="auto">
+            AUTO
+        </button>
+
+        <button class="first-option" data-first="6">
+            6
+        </button>
+
+    </div>
+
+</div>
+
+<!-- TURN INDICATOR -->
+<div class="turn-indicator" id="turn-indicator">
+    PLAYER 7 TURN
+</div>
+
+            <!-- GAME BOARD -->
+            <div class="game-board">
+
+                <button class="cell" data-cell="0"></button>
+                <button class="cell" data-cell="1"></button>
+                <button class="cell" data-cell="2"></button>
+
+                <button class="cell" data-cell="3"></button>
+                <button class="cell" data-cell="4"></button>
+                <button class="cell" data-cell="5"></button>
+
+                <button class="cell" data-cell="6"></button>
+                <button class="cell" data-cell="7"></button>
+                <button class="cell" data-cell="8"></button>
+<div id="winning-line" class="winning-line"></div>
+            </div>
+
+<div id="victory-message" class="victory-message hidden">
+    <span id="victory-player">PLAYER 7</span>
+    <span>WINS!</span>
+</div>
+
+            <!-- GAME BUTTONS -->
+            <div class="game-buttons">
+    <button id="restart-button" class="back-button">↻ RESTART</button>
+    <button id="main-menu-button" class="back-button">⌂ MAIN MENU</button>
+</div>
+        </main>
+
+    </div>
+<!-- GAME SOUNDS -->
+<audio id="background-music" src="sounds/background.mp3" loop preload="auto"></audio>
+<audio id="button-sound" src="sounds/click.mp3" preload="auto"></audio>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -245,7 +245,13 @@ document.getElementById("first-selector").style.display = "none";
     switchScreen(currentScreen, gameScreen);
     // Начинаем получать обновления игровой доски
 listenForOnlineGameState();
-
+// Отправляем событие в Google Analytics
+if (typeof gtag === "function") {
+    gtag("event", "game_start", {
+        game_mode: "online",
+        player_role: onlinePlayerRole
+    });
+}
     console.log("ONLINE GAME STARTED!");
     console.log("ROLE:", onlinePlayerRole);
     console.log("ROOM:", onlineRoomCode);
@@ -978,7 +984,13 @@ function makeMove(index) {
     const winner = checkWinner();
 
     if (winner !== null) {
-
+// Отправляем событие победы в Google Analytics
+if (typeof gtag === "function") {
+    gtag("event", "game_win", {
+        game_mode: gameMode,
+        winner: winner
+    });
+}
         // Начисляем очко победителю
         if (winner === "7") {
             scoreSeven++;
@@ -1048,7 +1060,12 @@ if (gameMode === "online") {
     if (board.every(function(cell) {
         return cell !== "";
     })) {
-
+// Отправляем событие ничьей в Google Analytics
+if (typeof gtag === "function") {
+    gtag("event", "game_draw", {
+        game_mode: gameMode
+    });
+}
         const victoryMessage = document.getElementById("victory-message");
         const victoryPlayer = document.getElementById("victory-player");
 
@@ -1566,7 +1583,12 @@ await set(onlineRoomDirectoryRef, {
 });
 console.timeEnd("DIRECTORY WRITE TIME");
             document.getElementById("room-code").textContent = roomCode;
-
+// Отправляем событие создания комнаты в Google Analytics
+if (typeof gtag === "function") {
+    gtag("event", "room_created", {
+        game_mode: "online"
+    });
+}
             console.log("ROOM CREATED:", roomCode);
 
 listenForRoomChanges(roomCode);
@@ -1660,7 +1682,13 @@ async function joinOnlineRoom(roomCode) {
         guestConnected: true,
         status: "playing"
     });
-
+// Отправляем событие успешного подключения
+if (typeof gtag === "function") {
+    gtag("event", "room_joined", {
+        game_mode: "online",
+        player_role: "guest"
+    });
+}
     console.log("JOINED ROOM:", roomCode);
 
     onlineRoomCode = roomCode;

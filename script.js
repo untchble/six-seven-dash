@@ -16,6 +16,23 @@ import {
     signInAnonymously,
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+// ===== VK BRIDGE INITIALIZATION =====
+
+if (window.vkBridge) {
+
+    window.vkBridge.send("VKWebAppInit")
+        .then(function() {
+            console.log("VK BRIDGE INITIALIZED!");
+        })
+        .catch(function(error) {
+            console.warn("VK Bridge initialization error:", error);
+        });
+
+} else {
+    console.warn("VK Bridge is not available!");
+}
+
 let onlineRoomDirectoryRef = null;
 
 // ===== SIX SEVEN DASH =====

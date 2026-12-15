@@ -228,24 +228,27 @@ const statsBackButton = document.getElementById("stats-back-button");
 const transitionDuration = 350;
 
 // Универсальная функция переключения экранов
+// Универсальная функция переключения экранов
 function switchScreen(oldScreen, newScreen) {
 
-    oldScreen.style.opacity = "0";
+    // Скрываем все остальные основные экраны
+    document.querySelectorAll("#game > main").forEach(function(screen) {
 
-    setTimeout(function() {
+        if (screen !== newScreen) {
+            screen.classList.add("hidden");
+            screen.style.opacity = "";
+        }
 
-        oldScreen.classList.add("hidden");
-        oldScreen.style.opacity = "";
+    });
 
-        newScreen.classList.remove("hidden");
-        newScreen.style.opacity = "0";
+    // Показываем нужный экран
+    newScreen.classList.remove("hidden");
+    newScreen.style.opacity = "0";
 
-        // Даём браузеру применить начальное состояние
-        requestAnimationFrame(function() {
-            newScreen.style.opacity = "1";
-        });
-
-    }, 100);
+    // Плавно проявляем экран
+    requestAnimationFrame(function() {
+        newScreen.style.opacity = "1";
+    });
 
 }
 // ===== START ONLINE GAME =====

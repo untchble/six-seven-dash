@@ -97,69 +97,23 @@ function startMusicIntro() {
 
     if (musicIntroStarted) return;
 
-    musicIntroStarted = true;
+    backgroundMusic.volume = musicVolumeSlider.value / 100;
 
-    // Запускаем музыку без звука,
-    // чтобы браузер разрешил воспроизведение
-    backgroundMusic.volume = 0;
+    backgroundMusic.play()
+        .then(function() {
+            musicIntroStarted = true;
+            console.log("BACKGROUND MUSIC STARTED!");
+        })
+        .catch(function(error) {
+            console.log("Не удалось запустить музыку:", error);
+        });
 
-    backgroundMusic.play().catch(function(error) {
-        console.log("Не удалось запустить музыку", error);
-    });
-
-    // Показываем заставку
-    musicIntro.classList.remove("hidden");
-
-    const countdown = ["GET READY!", "3...", "2...", "1...", "6 7 !!"];
-
-    let step = 0;
-
-    function showNext() {
-
-        introText.textContent = countdown[step];
-
-        if (step === countdown.length - 1) {
-
-            introText.classList.add("intro-final");
-
-            // Включаем музыку вместе с финальной надписью
-            backgroundMusic.currentTime = 0;
-            backgroundMusic.volume = musicVolumeSlider.value / 100;
-
-        } else {
-
-            introText.classList.remove("intro-final");
-
-        }
-
-        if (step < countdown.length - 1) {
-
-            step++;
-            setTimeout(showNext, 900);
-
-        } else {
-
-            setTimeout(function() {
-
-                musicIntro.classList.add("intro-hide");
-
-                setTimeout(function() {
-
-                    musicIntro.classList.add("hidden");
-                    musicIntro.classList.remove("intro-hide");
-
-                }, 500);
-
-            }, 900);
-
-        }
-    }
-
-    showNext();
 }
 
-// Запускаем заставку после первого клика
-// document.addEventListener("click", startMusicIntro, { once: true });
+// Повторяем попытку при действиях пользователя,
+// пока музыка действительно не запустится.
+document.addEventListener("click", startMusicIntro);
+document.addEventListener("touchstart", startMusicIntro);
 
 // ===== BUTTON SOUNDS =====
 
@@ -198,22 +152,60 @@ const joinRoomScreen = document.getElementById("join-room-screen");
 const copyCodeButton = document.getElementById("copy-code-button");
 const roomCodeElement = document.getElementById("room-code");
 
+// ===== COPY ROOM CODE =====
+
 copyCodeButton.addEventListener("click", async function() {
 
-    const code = roomCodeElement.textContent;
+    const code = roomCodeElement.textContent.trim();
 
+    if (!code) return;
+
+    let copied = false;
+
+    // Способ 1: современный Clipboard API
     try {
-        await navigator.clipboard.writeText(code);
-
-        copyCodeButton.textContent = "COPIED!";
-
-        setTimeout(function() {
-            copyCodeButton.textContent = "COPY CODE";
-        }, 1500);
-
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(code);
+            copied = true;
+        }
     } catch (error) {
-        console.error("Ошибка копирования:", error);
+        console.log("Основной способ копирования недоступен:", error);
     }
+
+    // Способ 2: запасной способ копирования
+    if (!copied) {
+        const textArea = document.createElement("textarea");
+
+        textArea.value = code;
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        textArea.style.left = "-9999px";
+
+        document.body.appendChild(textArea);
+
+        textArea.focus();
+        textArea.select();
+        textArea.setSelectionRange(0, textArea.value.length);
+
+        try {
+            copied = document.execCommand("copy");
+        } catch (error) {
+            console.error("Запасное копирование не удалось:", error);
+        }
+
+        document.body.removeChild(textArea);
+    }
+
+    // Показываем результат
+    if (copied) {
+        copyCodeButton.textContent = "COPIED!";
+    } else {
+        copyCodeButton.textContent = "COPY FAILED";
+    }
+
+    setTimeout(function() {
+        copyCodeButton.textContent = "COPY CODE";
+    }, 1500);
 
 });
 // Экран статистики

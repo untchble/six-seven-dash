@@ -9,7 +9,8 @@
 
 body {
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     background:
         radial-gradient(ellipse at 50% 45%, #29104d 0%, #12091f 55%, #080510 100%);
     color: white;
@@ -22,7 +23,7 @@ body {
     align-items: center;
     justify-content: center;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 }
 
 /* Геометрическая сетка */
